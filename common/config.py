@@ -37,6 +37,8 @@ config['reconnecttime'] = int(config.get('reconnecttime', 15))
 config['keepalivetime'] = int(config.get('keepalivetime', 60))
 # keepalivethreshold - number of keep-alive pings with no response before giving up
 config['keepalivethreshold'] = int(config.get('keepalivethreshold', 5))
+# announcedelay - seconds to delay before sending announcements in chat (to sync with stream delay)
+config['announcedelay'] = int(config.get('announcedelay', 5))
 
 # debug - boolean option
 config.setdefault('debug', False)

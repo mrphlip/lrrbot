@@ -25,7 +25,7 @@ def archipelago_on(bot, conn, event, respond_to, host, port, name, password):
 
 @blueprint.command(r"archipelago off")
 @lrrbot.decorators.mod_only
-def mod_only_off(bot, conn, event, respond_to):
+def archipelago_off(bot, conn, event, respond_to):
 	"""
 	Command: !archipelago off
 	Section: misc

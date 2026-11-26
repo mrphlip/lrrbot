@@ -9,7 +9,6 @@ from common.config import config
 __all__ = ["CardViewer"]
 
 REPEAT_TIMER = 120
-ANNOUNCE_DELAY = 5
 
 log = logging.getLogger('cardviewer')
 
@@ -39,7 +38,7 @@ class CardViewer:
 			asyncio.ensure_future(self.send_message(text), loop=self.loop).add_done_callback(utils.check_exception)
 
 	async def send_message(self, text):
-		await asyncio.sleep(ANNOUNCE_DELAY)
+		await asyncio.sleep(config['announcedelay'])
 
 		self.lrrbot.connection.privmsg("#" + config['channel'], text)
 

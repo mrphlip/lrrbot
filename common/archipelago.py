@@ -237,7 +237,7 @@ class ArchipelagoClient:
 				message = f"{sender_name} found their own {item} ({location})"
 			else:
 				message = f"{sender_name} sent {item} to {recip_name} ({location})"
-			self.lrrbot.connection.privmsg("#" + config['channel'], message)
+			self.send_announcement(message)
 
 			data = {
 				"sender": sender_name,
@@ -307,7 +307,7 @@ class ArchipelagoClient:
 			message = cause.rstrip(".")
 		else:
 			message = f"{sender} sent a death link"
-		self.lrrbot.connection.privmsg("#" + config['channel'], message)
+		self.send_announcement(message)
 
 		data = {
 			"sender": sender,
@@ -323,3 +323,11 @@ class ArchipelagoClient:
 		"PrintJSON": handle_print,
 		"Bounced": handle_bounce,
 	}
+
+	def send_announcement(self, message):
+		asyncio.ensure_future(self._send_message(message), loop=self.loop).add_done_callback(utils.check_exception)
+
+	async def _send_message(self, message):
+		await asyncio.sleep(config['announcedelay'])
+
+		self.lrrbot.connection.privmsg("#" + config['channel'], message)
